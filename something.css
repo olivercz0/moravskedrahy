@@ -33,7 +33,7 @@ body {
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -63,17 +63,21 @@ a:active {
   opacity: 1;
 }
 
-#credits-section { padding: 28px; max-width: 980px; margin: 20px auto; background: rgba(0,0,0,0.35); border-radius:12px; }
+#credits-section { width: min(1040px, calc(100% - 32px)); box-sizing: border-box; padding: 28px; margin: 20px auto; background: rgba(0,0,0,0.35); border-radius:12px; }
+body > header { width: min(735px, calc(100% - 32px)); box-sizing: border-box; justify-content: flex-start; }
 .credits-container { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:flex-start; }
-.contributor { display:flex; gap:12px; align-items:center; background: rgba(255,255,255,0.03); padding:10px 12px; border-radius:8px; min-width: 240px; max-width: 420px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.contributor.featured { max-width: 520px; padding:18px 22px; transform: none; box-shadow: 0 0 30px rgba(255, 190, 0, 0.45); background: rgba(255,255,255,0.16); margin: 0 auto; }
-.contributor.featured .avatar { width:92px; height:92px; }
-.contributor .avatar { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+.contributor { box-sizing:border-box; display:flex; flex:0 0 calc(33.333% - 11px); gap:12px; align-items:center; background: rgba(255,255,255,0.03); padding:10px 12px; border-radius:8px; min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.contributor.featured { flex-basis: calc(50% - 8px); padding:18px 22px; transform: none; box-shadow: 0 0 30px rgba(255, 190, 0, 0.45); background: rgba(255,255,255,0.16); }
+.contributor.featured .avatar { width:92px; height:92px; flex:0 0 auto; }
+.contributor .avatar { width:56px; height:56px; flex:0 0 auto; border-radius:50%; object-fit:cover; }
 .contributor .info { text-align:left; color:#fff; }
 .contributor .name { font-weight:700; color:#ffbe00; }
 .contributor .role { font-size:0.9rem; color:#ddd; }
 
 @media (max-width:520px){
-  .contributor { min-width: 100%; justify-content: center; }
+  #credits-section { width: calc(100% - 20px); padding:20px 12px; }
+  body > header { width: calc(100% - 20px); }
+  .contributor,
+  .contributor.featured { flex-basis:100%; justify-content:center; }
   .contributor .info { text-align:center; }
 }
